@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справочник по химии</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #4682b4;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            background-color: #87ceeb;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            color: #003366;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .main-content {
+            display: flex;
+            gap: 20px;
+        }
+        .sidebar {
+            width: 280px;
+            background: #f8f8ff;
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+        .content {
+            flex: 1;
+        }
+        .element-card {
+            border: 2px solid #4682b4;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #4682b4;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4682b4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #5a9bd4;
+        }
+        footer {
+            background-color: #4682b4;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .table th, .table td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: center;
+        }
+        .table th {
+            background-color: #87ceeb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Справочник по химии</h1>
+        <p>Удобный помощник для школьников и студентов</p>
+    </header>
+
+    <nav>
+        <a href="#">Главная</a>
+        <a href="#">Таблица Менделеева</a>
+        <a href="#">Элементы</a>
+        <a href="#">Реакции</a>
+        <a href="#">Тесты</a>
+        <a href="#">Контакты</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="main-content">
+
+            <!-- Основной контент -->
+            <div class="content">
+
+                <h2>Поиск химического элемента</h2>
+                <p>Введите название или символ элемента:</p>
+                <input type="text" id="search" placeholder="Например: кислород или O">
+                <button onclick="searchElement()">Найти</button>
+
+                <div id="result" style="margin-top:20px; min-height:100px;"></div>
+
+                <h2>Популярные элементы</h2>
+
+                <div class="element-card">
+                    <h3>Водород (H)</h3>
+                    <p><strong>Атомный номер:</strong> 1</p>
+                    <p><strong>Атомная масса:</strong> 1.008</p>
+                    <p>Самый лёгкий элемент во Вселенной. Без него не было бы воды и жизни.</p>
+                    <img src="https://i.imgur.com/0z3K8pL.jpg" alt="Водород">
+                </div>
+
+                <div class="element-card">
+                    <h3>Кислород (O)</h3>
+                    <p><strong>Атомный номер:</strong> 8</p>
+                    <p><strong>Атомная масса:</strong> 15.999</p>
+                    <p>Необходим для дыхания всех аэробных организмов.</p>
+                    <img src="https://i.imgur.com/5z3fK9m.jpg" alt="Кислород">
+                </div>
+
+                <h2>Таблица Менделеева (упрощённая)</h2>
+                <table class="table">
+                    <tr>
+                        <th>H</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>He</th>
+                    </tr>
+                    <tr>
+                        <td>Li</td><td>Be</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>B</td><td>C</td><td>N</td><td>O</td><td>F</td><td>Ne</td>
+                    </tr>
+                </table>
+                <p style="font-size:14px; color:#666;">(Полная таблица пока в разработке...)</p>
+
+            </div>
+
+            <!-- Боковая панель -->
+            <div class="sidebar">
+                <h3>Полезные ссылки</h3>
+                <ul>
+                    <li><a href="#">Растворимость солей</a></li>
+                    <li><a href="#">Ряд активности металлов</a></li>
+                    <li><a href="#">Кислоты и основания</a></li>
+                    <li><a href="#">Органическая химия</a></li>
+                </ul>
+
+                <h3>Последние обновления</h3>
+                <p>25.03.2026 — Добавлен раздел "Изотопы"</p>
+                <p>20.03.2026 — Исправлены ошибки в формулах</p>
+
+                <img src="https://i.imgur.com/JzqK8pL.jpg" alt="Химическая лаборатория" style="width:100%; margin-top:15px;">
+                
+                <p style="font-size:13px; color:#555; margin-top:20px;">
+                    Сайт создан с любовью к химии ❤️<br>
+                    Если нашли ошибку — напишите мне!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Справочник по химии © 2026 | Сделано учеником 11 класса</p>
+        <p>Все права защищены... наверное</p>
+    </footer>
+
+    <script>
+        function searchElement() {
+            const query = document.getElementById('search').value.trim().toLowerCase();
+            const result = document.getElementById('result');
+            
+            if (query === '') {
+                result.innerHTML = '<p style="color:red;">Пожалуйста, введите название или символ элемента.</p>';
+                return;
+            }
+            
+            // Простая имитация поиска
+            if (query === 'h' || query === 'водород') {
+                result.innerHTML = '<div class="element-card"><h3>Водород (H)</h3><p>Найдено! Атомный номер: 1</p></div>';
+            } else if (query === 'o' || query === 'кислород') {
+                result.innerHTML = '<div class="element-card"><h3>Кислород (O)</h3><p>Найдено! Атомный номер: 8</p></div>';
+            } else {
+                result.innerHTML = `<p>Элемент "${query}" не найден в базе. Попробуйте другой запрос.</p>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
